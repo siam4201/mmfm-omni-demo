@@ -3,362 +3,307 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MMFM-Omni — Any-Modality Medical Foundation Model</title>
+  <title>MMFM-Omni — Multimodal Medical Foundation Model</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css?v=4.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=5.0">
 </head>
 <body>
 
   <!-- Top Navigation Header -->
   <header class="app-header">
-    <div class="header-left">
-      <div class="logo-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-        </svg>
-      </div>
-      <div>
-        <div class="logo-title-row">
-          <h1 class="logo-title">MMFM-Omni</h1>
-          <span class="version-tag">2026 Multimodal Medical Foundation Model</span>
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
         </div>
-        <p class="logo-sub">Any-Modality Mamba SSM &bull; 3D-RoPE Geometry &bull; Continuous Temporal Dynamics &bull; Evidential RBF Calibration</p>
+        <div class="brand-copy">
+          <div class="logo-title-row">
+            <h1 class="logo-title">MMFM-Omni</h1>
+            <span class="version-pill">Foundation Demo</span>
+          </div>
+          <p class="logo-sub">Any-Modality Mamba SSM · 3D-RoPE · Temporal Decay · Evidential Calibration</p>
+        </div>
       </div>
-    </div>
-    <div class="header-badges">
-      <span class="badge badge-gpu"><span class="pulse-dot"></span> NVIDIA RTX 5070 Ti Active</span>
-      <span class="badge badge-model">10.8M Foundation Trunk (804k Tuned Adapters)</span>
-      <span class="badge badge-benchmark">🏆 0.8032 CheXpert Gold AUROC</span>
-      <span class="badge badge-state">192 KB Recurrent State</span>
+
+      <div class="header-meta">
+        <span class="meta-chip meta-live"><span class="live-dot"></span>Model Ready</span>
+        <span class="meta-chip">10.8M SSM</span>
+        <span class="meta-chip">0.8032 AUROC</span>
+      </div>
     </div>
   </header>
 
-  <!-- Mobile Segmented Navigation Bar (Visible on screens <= 1024px) -->
-  <nav class="mobile-tab-nav" id="mobileTabNav">
+  <!-- Mobile Segmented Navigation (<= 1024px) -->
+  <nav class="mobile-tab-nav" id="mobileTabNav" aria-label="Workspace View">
     <button type="button" class="mobile-tab-btn active" id="tabBtnInputs" onclick="switchMobileTab('inputs')">
-      <span class="tab-btn-icon">📋</span>
-      <span class="tab-btn-text">1. Patient Inputs</span>
+      <span>1. Patient Inputs</span>
     </button>
     <button type="button" class="mobile-tab-btn" id="tabBtnResults" onclick="switchMobileTab('results')">
-      <span class="tab-btn-icon">🩺</span>
-      <span class="tab-btn-text">2. AI Diagnosis &amp; Triage</span>
+      <span>2. Diagnosis &amp; Triage</span>
       <span class="tab-status-dot" id="tabStatusDot"></span>
     </button>
   </nav>
 
-  <!-- Main Application Container -->
+  <!-- Main Two-Column Workspace -->
   <main class="app-container">
 
-    <!-- LEFT COLUMN: Patient Inputs & Foundation Controls -->
-    <section class="panel panel-inputs">
-      
-      <!-- Quick Symptom Pathology Tests Card -->
-      <div class="card card-symptoms" id="cardSymptoms">
+    <!-- LEFT COLUMN: Patient Inputs -->
+    <section class="panel panel-inputs" aria-label="Patient Inputs">
+
+      <!-- 1. Sample Clinical Cases -->
+      <div class="card" id="cardSymptoms">
         <div class="card-header">
-          <div class="header-icon">⚡</div>
-          <h2>Quick Pathology Tests</h2>
-          <div class="info-tooltip-wrap">
-            <button type="button" class="info-icon-btn" title="Section Information">ℹ️</button>
-            <div class="info-tooltip-card">
-              <span class="tooltip-tag">Real Clinical Cases</span>
-              <div class="tooltip-title">20 Verified Held-Out Patient Cases</div>
-              <p class="tooltip-desc">Click any pathology button below to instantly load verified clinical test data (chest radiographs, vital telemetry, and laboratory chemistries) from the held-out validation cohort.</p>
+          <div class="card-title-group">
+            <h2>Clinical Test Cases</h2>
+            <div class="info-tooltip-wrap">
+              <button type="button" class="info-icon-btn" aria-label="About clinical test cases">?</button>
+              <div class="info-tooltip-card">
+                <span class="tooltip-tag">Validation Cohort</span>
+                <div class="tooltip-title">20 Held-Out Patient Cases</div>
+                <p class="tooltip-desc">Select any condition to load a real held-out chest radiograph, vital signs, laboratory panel, and clinical note.</p>
+              </div>
             </div>
           </div>
-          <span class="badge-sub">20 Verified Cases</span>
+          <span class="card-meta">20 Verified Cases</span>
         </div>
 
         <div class="quick-symptom-buttons">
           <button type="button" class="btn-symptom-test" data-symptom="Pneumonia" id="btnSymPneumonia">
-            <span class="sym-icon">🦠</span>
             <span class="sym-label">Pneumonia</span>
-            <span class="sym-count">3 Cases 🎲</span>
+            <span class="sym-count">3</span>
           </button>
           <button type="button" class="btn-symptom-test" data-symptom="Cardiomegaly" id="btnSymCardiomegaly">
-            <span class="sym-icon">❤️</span>
-            <span class="sym-label">Cardiomegaly / CHF</span>
-            <span class="sym-count">3 Cases 🎲</span>
+            <span class="sym-label">Cardiomegaly</span>
+            <span class="sym-count">3</span>
           </button>
           <button type="button" class="btn-symptom-test" data-symptom="Pleural_Effusion" id="btnSymEffusion">
-            <span class="sym-icon">💧</span>
             <span class="sym-label">Pleural Effusion</span>
-            <span class="sym-count">3 Cases 🎲</span>
+            <span class="sym-count">3</span>
           </button>
           <button type="button" class="btn-symptom-test" data-symptom="COPD_Emphysema" id="btnSymCopd">
-            <span class="sym-icon">🫁</span>
             <span class="sym-label">COPD / Emphysema</span>
-            <span class="sym-count">3 Cases 🎲</span>
+            <span class="sym-count">3</span>
           </button>
           <button type="button" class="btn-symptom-test" data-symptom="Pulmonary_Edema" id="btnSymEdema">
-            <span class="sym-icon">💨</span>
             <span class="sym-label">Pulmonary Edema</span>
-            <span class="sym-count">3 Cases 🎲</span>
+            <span class="sym-count">3</span>
           </button>
           <button type="button" class="btn-symptom-test" data-symptom="Atelectasis" id="btnSymAtelectasis">
-            <span class="sym-icon">📉</span>
             <span class="sym-label">Atelectasis</span>
-            <span class="sym-count">2 Cases 🎲</span>
+            <span class="sym-count">2</span>
           </button>
           <button type="button" class="btn-symptom-test" data-symptom="Normal" id="btnSymNormal">
-            <span class="sym-icon">🩺</span>
             <span class="sym-label">Normal / Clear</span>
-            <span class="sym-count">3 Cases 🎲</span>
+            <span class="sym-count">3</span>
           </button>
-          <button type="button" class="btn-symptom-test btn-symptom-random" id="btnRandomAnyCase" title="Randomly sample any of the 20 patient cases across all pathologies">
-            <span class="sym-icon">🎲</span>
-            <span class="sym-label">Random Pathology</span>
-            <span class="sym-count">All 7</span>
+          <button type="button" class="btn-symptom-test btn-symptom-random" id="btnRandomAnyCase" title="Randomly sample any of the 20 patient cases">
+            <span class="sym-label">Random Case</span>
+            <span class="sym-count">All</span>
           </button>
         </div>
 
-        <!-- Live Patient Case Loaded Banner -->
+        <!-- Loaded Case Summary -->
         <div class="symptom-case-banner" id="symptomCaseBanner" style="display: none;">
           <div class="sc-banner-top">
             <div class="sc-title-col">
-              <span class="sc-icon" id="scBannerIcon">🦠</span>
-              <span class="sc-title" id="scBannerTitle">Pneumonia — Case 2 of 3 (UID 1157)</span>
+              <span class="sc-dot" id="scBannerIcon"></span>
+              <span class="sc-title" id="scBannerTitle">Loaded Patient Case</span>
             </div>
             <div class="sc-status-pills" id="scStatusPills">
-              <span class="mod-pill mod-active" id="scPillCxr">✓ CXR Loaded</span>
-              <span class="mod-pill mod-active" id="scPillEhr">✓ EHR Loaded</span>
-              <span class="mod-pill mod-bypassed" id="scPillText">Mode A (Text Bypassed)</span>
+              <span class="mod-pill mod-active" id="scPillCxr">CXR</span>
+              <span class="mod-pill mod-active" id="scPillEhr">EHR</span>
+              <span class="mod-pill mod-bypassed" id="scPillText">Notes Off</span>
             </div>
           </div>
-          <div class="sc-sub" id="scBannerSub">63yo Female, HR 85.4 bpm, RR 25.8/min, SpO2 93.4%, Temp 38.3°C, WBC 12.4 k/µL</div>
+          <div class="sc-sub" id="scBannerSub"></div>
         </div>
       </div>
 
-      <!-- Experiment Paradigm & Radiologist Notes Card -->
-      <div class="card card-paradigm" style="border-color: rgba(99, 102, 241, 0.4);">
+      <!-- 2. Modalities & Imaging -->
+      <div class="card card-modalities">
         <div class="card-header">
-          <div class="header-icon">🔬</div>
-          <h2>Evaluation Paradigm &amp; Radiologist Report</h2>
-          <div class="info-tooltip-wrap">
-            <button type="button" class="info-icon-btn" title="Section Information">ℹ️</button>
-            <div class="info-tooltip-card">
-              <span class="tooltip-tag">Testing Modes</span>
-              <div class="tooltip-title">Emergency Triage vs. Specialist Review</div>
-              <p class="tooltip-desc">Choose how the AI works. Mode A acts like an emergency doctor using only X-rays and vitals before a specialist arrives. In Mode B, clinical text notes written by a radiologist are cross-referenced to double-check complex cases.</p>
-            </div>
-          </div>
-          <span class="badge-sub" id="paradigmBadge">Exp A (Triage)</span>
-        </div>
-        
-        <!-- Paradigm Mode Toggle Buttons -->
-        <div class="experiment-mode-toggle" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.85rem;">
-          <button type="button" class="mode-btn active" id="btnModeA" style="display: flex; flex-direction: column; text-align: left; padding: 0.75rem 0.85rem; border-radius: 8px; border: 1px solid rgba(99, 102, 241, 0.6); background: rgba(99, 102, 241, 0.18); color: #c7d2fe; cursor: pointer;">
-            <span class="mode-title" style="font-weight: 700; font-size: 0.82rem; display: flex; align-items: center; gap: 0.35rem;">🏥 Mode A: Emergency Triage</span>
-            <span class="mode-sub" style="font-size: 0.68rem; opacity: 0.85; margin-top: 2px;">CXR + EHR prospective baseline (82.9% AUROC, 0 text)</span>
-          </button>
-          <button type="button" class="mode-btn" id="btnModeB" style="display: flex; flex-direction: column; text-align: left; padding: 0.75rem 0.85rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(17, 24, 39, 0.6); color: #94a3b8; cursor: pointer;">
-            <span class="mode-title" style="font-weight: 700; font-size: 0.82rem; display: flex; align-items: center; gap: 0.35rem;">📑 Mode B: Tri-Modal Synthesis</span>
-            <span class="mode-sub" style="font-size: 0.68rem; opacity: 0.85; margin-top: 2px;">CXR + EHR + Radiologist Notes (89.1% AUROC, Tier 9)</span>
-          </button>
-        </div>
-
-        <!-- Radiologist Written Report Input Section -->
-        <div class="radiologist-input-container" id="radiologistInputContainer">
-          <div class="report-input-header">
-            <div class="report-header-title-row">
-              <label for="clinicalTextInput" class="report-input-label">
-                <span>📝 Human Radiologist Written Report</span>
-              </label>
-              <div class="report-header-badges">
-                <span class="report-status-pill" id="reportStatusPill">Bypassed in Mode A</span>
-                <span class="token-counter" id="tokenCounter">0 / 64 Tokens</span>
+          <div class="card-title-group">
+            <h2>Active Modalities</h2>
+            <div class="info-tooltip-wrap">
+              <button type="button" class="info-icon-btn" aria-label="About active modalities">?</button>
+              <div class="info-tooltip-card">
+                <span class="tooltip-tag">Any-Modality Input</span>
+                <div class="tooltip-title">Toggle Input Streams</div>
+                <p class="tooltip-desc">Enable or disable imaging and EHR streams to inspect how the model adapts when clinical data is missing.</p>
               </div>
             </div>
           </div>
-
-          <!-- Quick Snippets Bar -->
-          <div class="quick-snippets-bar" id="quickSnippetsBar" style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem;">
-            <span style="font-size: 0.68rem; color: #64748b; align-self: center;">Quick Samples:</span>
-            <button type="button" class="btn-snippet" data-snippet="Findings: Patchy focal alveolar infiltrates in right middle and lower lobes. Impression: Acute bacterial pneumonia.">Pneumonia</button>
-            <button type="button" class="btn-snippet" data-snippet="Findings: Bilateral interstitial opacities with blunting of costophrenic angles. Cardiomegaly noted. Impression: Congestive heart failure with pleural effusions.">CHF &amp; Effusion</button>
-            <button type="button" class="btn-snippet" data-snippet="Findings: Hyperinflated lung fields with flattened diaphragms and increased retrosternal airspace. Impression: Chronic obstructive pulmonary disease (COPD).">COPD</button>
-            <button type="button" class="btn-snippet" data-snippet="Findings: Lungs are clear without focal consolidation, pneumothorax, or effusion. Cardiomediastinal silhouette normal. Impression: No acute disease.">Normal / Clear</button>
-            <button type="button" class="btn-snippet btn-snippet-clear" id="btnClearReport">✕ Clear</button>
-          </div>
-
-          <!-- Textarea -->
-          <textarea id="clinicalTextInput" class="clinical-textarea" rows="3" placeholder="Click 'Mode B: Tri-Modal Synthesis' above or type/paste radiologist findings & impression notes here..." style="width: 100%; box-sizing: border-box; background: rgba(10, 15, 29, 0.85); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; color: #f1f5f9; font-family: var(--font-sans); font-size: 0.82rem; line-height: 1.5; padding: 0.65rem 0.75rem; resize: vertical; min-height: 75px; outline: none;">Findings: Bilateral interstitial opacities with blunting of costophrenic angles. Cardiomegaly noted. Impression: Congestive heart failure with pleural effusions.</textarea>
+          <span class="card-meta">Any-Modality</span>
         </div>
-      </div>
 
-      <!-- Modality Active Selector -->
-      <div class="card card-modality-toggle">
-        <div class="card-header">
-          <div class="header-icon">🎛️</div>
-          <h2>Active Clinical Modalities</h2>
-          <div class="info-tooltip-wrap">
-            <button type="button" class="info-icon-btn" title="Section Information">ℹ️</button>
-            <div class="info-tooltip-card">
-              <span class="tooltip-tag">Choose Inputs</span>
-              <div class="tooltip-title">Turn Tests On or Off</div>
-              <p class="tooltip-desc">Check or uncheck tests to see how the AI copes when information is missing (for example, if a patient hasn't had an X-ray yet, or if lab results are still pending).</p>
-            </div>
-          </div>
-          <span class="badge-sub">Any-Modality Input</span>
-        </div>
         <div class="modality-pills">
           <label class="modality-pill active" id="pillCxr">
             <input type="checkbox" id="checkCxr" checked>
-            <span class="pill-icon">🩻</span>
+            <span class="pill-indicator"></span>
             <span>2D Chest X-Ray</span>
           </label>
           <label class="modality-pill" id="pillCt">
             <input type="checkbox" id="checkCt">
-            <span class="pill-icon">🧊</span>
+            <span class="pill-indicator"></span>
             <span>3D Volumetric CT</span>
           </label>
           <label class="modality-pill active" id="pillEhr">
             <input type="checkbox" id="checkEhr" checked>
-            <span class="pill-icon">📈</span>
+            <span class="pill-indicator"></span>
             <span>Longitudinal EHR</span>
           </label>
         </div>
-      </div>
 
-      <!-- Chest X-Ray Upload & Preview -->
-      <div class="card card-cxr" id="cardCxr">
-        <div class="card-header">
-          <div class="header-icon">🩻</div>
-          <h2>2D Frontal Chest Radiograph (CXR)</h2>
-          <div class="info-tooltip-wrap">
-            <button type="button" class="info-icon-btn" title="Section Information">ℹ️</button>
-            <div class="info-tooltip-card">
-              <span class="tooltip-tag">Chest X-Ray</span>
-              <div class="tooltip-title">Patient Chest X-Ray Image</div>
-              <p class="tooltip-desc">Upload or view the patient's front-view chest X-ray. Click Simulate Noise to add static or blur to the image and see if the AI is smart enough to flag that the scan is too blurry to trust.</p>
+        <!-- 2D CXR Upload & Preview -->
+        <div class="sub-section" id="cardCxr">
+          <div class="sub-header">
+            <div class="card-title-group">
+              <h3>2D Chest Radiograph (CXR)</h3>
+              <span class="card-meta">448 × 448 px</span>
+            </div>
+            <button type="button" class="btn-subtle" id="btnSimulateNoise" title="Inject Gaussian detector noise to test evidential abstention">
+              Simulate Noise
+            </button>
+          </div>
+
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+            <div class="dropzone-empty" id="dropzoneEmpty" style="{% if initial_image_b64 %}display: none;{% endif %}">
+              <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <p class="dropzone-text">Drop frontal chest X-ray or <span>browse file</span></p>
+              <span class="dropzone-hint">PNG, JPG, JPEG</span>
+            </div>
+            <div class="dropzone-preview" id="dropzonePreview" style="{% if initial_image_b64 %}display: block;{% else %}display: none;{% endif %}">
+              <img id="previewImg" src="{{ initial_image_b64 or '' }}" alt="CXR Preview">
+              <div class="noise-badge" id="noiseBadge" style="display: none;">Gaussian Noise &sigma;=0.5 Active</div>
+              <button type="button" class="btn-change-img" id="btnChangeImg" title="Remove X-ray" aria-label="Remove X-ray">&times;</button>
             </div>
           </div>
-          <div class="header-actions">
-            <button class="btn-secondary-action" id="btnSimulateNoise" title="Simulate Gaussian detector noise to test evidential abstention">⚡ Simulate Noise</button>
-            <span class="badge-sub">448 × 448 px</span>
-          </div>
-        </div>
-        
-        <div class="dropzone" id="dropzone">
-          <input type="file" id="fileInput" accept="image/*" style="display: none;">
-          <div class="dropzone-empty" id="dropzoneEmpty" style="{% if initial_image_b64 %}display: none;{% endif %}">
-            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
-            <p class="dropzone-text">Drag & drop frontal Chest X-ray or <span>Browse File</span></p>
-            <span class="dropzone-hint">Supports DICOM-derived PNG, JPG, JPEG</span>
-          </div>
-          <div class="dropzone-preview" id="dropzonePreview" style="{% if initial_image_b64 %}display: block;{% else %}display: none;{% endif %}">
-            <img id="previewImg" src="{{ initial_image_b64 or '' }}" alt="CXR Preview">
-            <div class="noise-badge" id="noiseBadge" style="display: none;">Gaussian Noise &sigma;=0.5 Active</div>
-            <button class="btn-change-img" id="btnChangeImg" title="Change X-ray">✕</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3D Volumetric CT & 3D-RoPE Continuous Spacing (Shown when CT enabled) -->
-      <div class="card card-ct" id="cardCt" style="display: none;">
-        <div class="card-header">
-          <div class="header-icon">🧊</div>
-          <h2>3D Volumetric CT &amp; Physical 3D-RoPE</h2>
-          <div class="info-tooltip-wrap">
-            <button type="button" class="info-icon-btn" title="Section Information">ℹ️</button>
-            <div class="info-tooltip-card">
-              <span class="tooltip-tag">3D CT Scan</span>
-              <div class="tooltip-title">3D Cross-Section Body Scan</div>
-              <p class="tooltip-desc">Slide through different horizontal slice layers of a 3D chest scan. The AI measures exact physical millimeters between slices so it can spot lung nodules accurately regardless of scanner thickness.</p>
-            </div>
-          </div>
-          <span class="badge-sub">28 × 28 × 28 Voxel Grid</span>
         </div>
 
-        <!-- Axial Slice Scrubber -->
-        <div class="ct-viewer-layout">
-          <div class="ct-viewport-wrapper">
-            <img id="ctSliceImg" src="" alt="3D CT Axial Slice">
-            <div class="ct-slice-badge">Slice <span id="sliceIdxVal">14</span> / 27 (Axial)</div>
-          </div>
-          <div class="ct-controls">
-            <div class="control-row">
-              <label for="sliceSlider">Axial Slice Depth (z):</label>
-              <span class="control-val" id="sliceSliderVal">14</span>
+        <!-- 3D Volumetric CT & 3D-RoPE (Shown when CT enabled) -->
+        <div class="sub-section" id="cardCt" style="display: none;">
+          <div class="sub-header">
+            <div class="card-title-group">
+              <h3>3D Volumetric CT &amp; 3D-RoPE</h3>
+              <span class="card-meta">28³ Voxel Grid</span>
             </div>
-            <input type="range" id="sliceSlider" min="0" max="27" value="14" class="custom-slider">
-            
-            <div class="rope-heading">3D-RoPE Physical Coordinate Spacing:</div>
-            <div class="rope-spacings">
-              <div class="rope-col">
-                <label>s_z (Slice)</label>
-                <input type="number" id="ropeSz" value="2.5" step="0.5" min="1.0" max="5.0">
-                <span class="unit">mm</span>
+          </div>
+
+          <div class="ct-viewer-layout">
+            <div class="ct-viewport-wrapper">
+              <img id="ctSliceImg" src="" alt="3D CT Axial Slice">
+              <div class="ct-slice-badge">Slice <span id="sliceIdxVal">14</span> / 27</div>
+            </div>
+            <div class="ct-controls">
+              <div class="control-row">
+                <label for="sliceSlider">Axial Depth (z)</label>
+                <span class="control-val" id="sliceSliderVal">14</span>
               </div>
-              <div class="rope-col">
-                <label>s_y (Pitch)</label>
-                <input type="number" id="ropeSy" value="0.8" step="0.1" min="0.4" max="2.0">
-                <span class="unit">mm</span>
-              </div>
-              <div class="rope-col">
-                <label>s_x (Pitch)</label>
-                <input type="number" id="ropeSx" value="0.8" step="0.1" min="0.4" max="2.0">
-                <span class="unit">mm</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+              <input type="range" id="sliceSlider" min="0" max="27" value="14" class="custom-slider">
 
-      <!-- Collapsible Advanced Patient Settings (Vitals, Labs & Decay Sliders) -->
-      <div class="card card-advanced-telemetry" id="cardAdvancedTelemetry">
-        <div class="advanced-header-toggle" id="btnToggleAdvTelemetry" role="button" tabindex="0" title="Click to show or hide the 22 physiological telemetry and delay sliders">
-          <div class="adv-header-left">
-            <div class="header-icon">⚙️</div>
-            <div class="adv-header-text">
-              <div class="adv-title-row">
-                <h2 class="adv-main-title">Advanced Patient Settings (Vitals, Labs &amp; Decay)</h2>
-                <div class="info-tooltip-wrap">
-                  <button type="button" class="info-icon-btn" title="Section Information">ℹ️</button>
-                  <div class="info-tooltip-card">
-                    <span class="tooltip-tag">Patient Vitals &amp; Labs</span>
-                    <div class="tooltip-title">Heart Rate, Blood Pressure &amp; Blood Tests</div>
-                    <p class="tooltip-desc">Adjust the patient's vital signs (like heart rate and oxygen levels) and blood tests (like white blood cell count and kidney markers) to see how they change the AI's diagnosis.</p>
-                  </div>
+              <div class="rope-heading">3D-RoPE Physical Spacing (mm)</div>
+              <div class="rope-spacings">
+                <div class="rope-col">
+                  <label for="ropeSz">s_z</label>
+                  <input type="number" id="ropeSz" value="2.5" step="0.5" min="1.0" max="5.0">
+                </div>
+                <div class="rope-col">
+                  <label for="ropeSy">s_y</label>
+                  <input type="number" id="ropeSy" value="0.8" step="0.1" min="0.4" max="2.0">
+                </div>
+                <div class="rope-col">
+                  <label for="ropeSx">s_x</label>
+                  <input type="number" id="ropeSx" value="0.8" step="0.1" min="0.4" max="2.0">
                 </div>
               </div>
-              <span class="adv-sub-hint" id="advTelemetrySubHint">22 Clinical Parameters &bull; Auto-filled by Active Preset</span>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- 3. Evaluation Paradigm & Radiologist Report -->
+      <div class="card" id="cardParadigm">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2>Evaluation Mode &amp; Clinical Notes</h2>
+            <div class="info-tooltip-wrap">
+              <button type="button" class="info-icon-btn" aria-label="About evaluation modes">?</button>
+              <div class="info-tooltip-card">
+                <span class="tooltip-tag">Testing Modes</span>
+                <div class="tooltip-title">Triage vs. Tri-Modal Synthesis</div>
+                <p class="tooltip-desc">Mode A runs prospective emergency triage using only CXR and EHR vitals. Mode B additionally fuses radiologist clinical notes.</p>
+              </div>
+            </div>
+          </div>
+          <span class="card-meta" id="paradigmBadge">Mode A · Triage</span>
+        </div>
+
+        <div class="segmented-grid">
+          <button type="button" class="mode-btn active" id="btnModeA">
+            <span class="mode-title">Mode A · Triage</span>
+            <span class="mode-sub">CXR + EHR only · 82.9% AUROC</span>
+          </button>
+          <button type="button" class="mode-btn" id="btnModeB">
+            <span class="mode-title">Mode B · Tri-Modal</span>
+            <span class="mode-sub">CXR + EHR + Notes · 89.1% AUROC</span>
+          </button>
+        </div>
+
+        <div class="radiologist-input-container" id="radiologistInputContainer">
+          <div class="report-header-title-row">
+            <label for="clinicalTextInput" class="report-input-label">Radiologist Report</label>
+            <div class="report-header-badges">
+              <span class="report-status-pill bypassed-pill" id="reportStatusPill">Bypassed in Mode A</span>
+              <span class="token-counter" id="tokenCounter">0 / 64 tokens</span>
+            </div>
+          </div>
+
+          <div class="quick-snippets-bar" id="quickSnippetsBar">
+            <button type="button" class="btn-snippet" data-snippet="Findings: Patchy focal alveolar infiltrates in right middle and lower lobes. Impression: Acute bacterial pneumonia.">Pneumonia</button>
+            <button type="button" class="btn-snippet" data-snippet="Findings: Bilateral interstitial opacities with blunting of costophrenic angles. Cardiomegaly noted. Impression: Congestive heart failure with pleural effusions.">CHF &amp; Effusion</button>
+            <button type="button" class="btn-snippet" data-snippet="Findings: Hyperinflated lung fields with flattened diaphragms and increased retrosternal airspace. Impression: Chronic obstructive pulmonary disease (COPD).">COPD</button>
+            <button type="button" class="btn-snippet" data-snippet="Findings: Lungs are clear without focal consolidation, pneumothorax, or effusion. Cardiomediastinal silhouette normal. Impression: No acute disease.">Normal</button>
+            <button type="button" class="btn-snippet btn-snippet-clear" id="btnClearReport">Clear</button>
+          </div>
+
+          <textarea id="clinicalTextInput" class="clinical-textarea" rows="3" placeholder="Switch to Mode B or type radiologist findings & impression...">Findings: Bilateral interstitial opacities with blunting of costophrenic angles. Cardiomegaly noted. Impression: Congestive heart failure with pleural effusions.</textarea>
+        </div>
+      </div>
+
+      <!-- 4. Collapsible Vitals, Labs & Temporal Decay -->
+      <div class="card card-collapsible" id="cardAdvancedTelemetry">
+        <div class="advanced-header-toggle" id="btnToggleAdvTelemetry" role="button" tabindex="0">
+          <div class="adv-header-left">
+            <h2>Vitals, Labs &amp; Temporal Decay</h2>
+            <span class="adv-sub-hint" id="advTelemetrySubHint">20 EHR parameters + delay dynamics</span>
+          </div>
           <div class="adv-header-right">
-            <span class="badge-adv-status" id="badgeAdvTelemetry">Sliders Collapsed</span>
-            <button type="button" class="btn-adv-pill" id="btnAdvExpandText">▼ Show Sliders</button>
+            <span class="badge-adv-status" id="badgeAdvTelemetry">Collapsed</span>
+            <span class="btn-adv-pill" id="btnAdvExpandText">Expand</span>
           </div>
         </div>
 
         <div class="advanced-telemetry-body" id="advancedTelemetryBody" style="display: none;">
-          <!-- Continuous Longitudinal Temporal Decay Dynamics -->
-          <div class="card-temporal-inner" id="cardTemporal">
-            <div class="temporal-subhead">
-              <div class="temporal-title-wrap">
-                <span class="temporal-sub-icon">⏳</span>
-                <span class="temporal-sub-title">Continuous Longitudinal Temporal Decay</span>
-                <div class="info-tooltip-wrap">
-                  <button type="button" class="info-icon-btn" title="Section Information">ℹ️</button>
-                  <div class="info-tooltip-card">
-                    <span class="tooltip-tag">Data Age &amp; Freshness</span>
-                    <div class="tooltip-title">How Old Are the Lab Results?</div>
-                    <p class="tooltip-desc">Medical tests become less reliable over time. Use these delay sliders to simulate older vitals or lab results; the AI automatically discounts delayed measurements so older data is trusted less.</p>
-                  </div>
-                </div>
-              </div>
-              <span class="badge-sub">t<sub>1/2</sub> &approx; 56 min</span>
+          <!-- Temporal Decay -->
+          <div class="sub-section" id="cardTemporal">
+            <div class="sub-header">
+              <h3>Temporal Signal Decay</h3>
+              <span class="card-meta">t<sub>1/2</sub> &approx; 56 min</span>
             </div>
-            
+
             <div class="temporal-sliders">
               <div class="temporal-slider-row">
                 <div class="temporal-label-col">
-                  <span class="temporal-name">Vital Signs Delay (&Delta;t<sub>vitals</sub>):</span>
+                  <span class="temporal-name">Vitals Delay (&Delta;t)</span>
                   <span class="temporal-val" id="vitalsDelayVal">0.25 hrs (15 min)</span>
                 </div>
                 <input type="range" id="vitalsDelaySlider" min="0.0" max="12.0" step="0.25" value="0.25" class="custom-slider">
@@ -366,13 +311,13 @@
                   <div class="retention-meter">
                     <div class="retention-bar" id="vitalsRetentionBar" style="width: 83%;"></div>
                   </div>
-                  <span class="retention-text-clean" id="vitalsRetentionText">83.0% Retained</span>
+                  <span class="retention-text-clean" id="vitalsRetentionText">83.0% retained</span>
                 </div>
               </div>
 
               <div class="temporal-slider-row">
                 <div class="temporal-label-col">
-                  <span class="temporal-name">Laboratory Chemistry Delay (&Delta;t<sub>labs</sub>):</span>
+                  <span class="temporal-name">Labs Delay (&Delta;t)</span>
                   <span class="temporal-val" id="labsDelayVal">1.0 hrs (60 min)</span>
                 </div>
                 <input type="range" id="labsDelaySlider" min="0.0" max="24.0" step="0.5" value="1.0" class="custom-slider">
@@ -380,32 +325,29 @@
                   <div class="retention-meter">
                     <div class="retention-bar" id="labsRetentionBar" style="width: 47%;"></div>
                   </div>
-                  <span class="retention-text-clean" id="labsRetentionText">47.5% Retained</span>
+                  <span class="retention-text-clean" id="labsRetentionText">47.5% retained</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Clinical Tabular Measurements (Sliders) -->
-          <div class="card-sliders-inner" id="cardSliders">
-            <div class="sliders-subhead">
-              <div class="sliders-title-wrap">
-                <span class="sliders-sub-icon">🩺</span>
-                <span class="sliders-sub-title">EHR Clinical Measurements (20 Features)</span>
-              </div>
+          <!-- EHR Sliders -->
+          <div class="sub-section" id="cardSliders">
+            <div class="sub-header">
+              <h3>EHR Measurements</h3>
               <button type="button" class="btn-text-action" id="btnResetSliders">Reset Defaults</button>
             </div>
 
             <div class="slider-tabs">
-              <button type="button" class="tab-btn active" data-tab="vitals">Vital Signs (6)</button>
-              <button type="button" class="tab-btn" data-tab="labs">Blood Chemistry &amp; Labs (14)</button>
+              <button type="button" class="tab-btn active" data-tab="vitals">Vital Signs ({{ vitals_features|length }})</button>
+              <button type="button" class="tab-btn" data-tab="labs">Blood Labs ({{ labs_features|length }})</button>
             </div>
 
             <div class="slider-group" id="vitalsGroup">
               {% for key, meta in vitals_features.items() %}
               <div class="slider-row">
                 <div class="slider-header">
-                  <label for="slider_{{ key }}" class="slider-label">{{ meta.label }}:</label>
+                  <label for="slider_{{ key }}" class="slider-label">{{ meta.label }}</label>
                   <span class="slider-value" id="val_{{ key }}">{{ "%.1f"|format(meta.default) }} <small>{{ meta.unit }}</small></span>
                 </div>
                 <input type="range" id="slider_{{ key }}" min="{{ meta.min }}" max="{{ meta.max }}" step="{{ meta.step }}" value="{{ meta.default }}" class="custom-slider" data-key="{{ key }}" data-unit="{{ meta.unit }}">
@@ -417,7 +359,7 @@
               {% for key, meta in labs_features.items() %}
               <div class="slider-row">
                 <div class="slider-header">
-                  <label for="slider_{{ key }}" class="slider-label">{{ meta.label }}:</label>
+                  <label for="slider_{{ key }}" class="slider-label">{{ meta.label }}</label>
                   <span class="slider-value" id="val_{{ key }}">{{ "%.1f"|format(meta.default) }} <small>{{ meta.unit }}</small></span>
                 </div>
                 <input type="range" id="slider_{{ key }}" min="{{ meta.min }}" max="{{ meta.max }}" step="{{ meta.step }}" value="{{ meta.default }}" class="custom-slider" data-key="{{ key }}" data-unit="{{ meta.unit }}">
@@ -428,354 +370,305 @@
         </div>
       </div>
 
-      <!-- Evidential Classifier Head Selector Card -->
-      <div class="card card-head-selection" id="cardHeadSelection">
+      <!-- 5. Classifier Head & Run -->
+      <div class="card" id="cardHeadSelection">
         <div class="card-header">
-          <div class="header-icon">🧠</div>
-          <h2>Evidential Classifier Head</h2>
-          <div class="info-tooltip-wrap">
-            <button type="button" class="info-icon-btn" title="Head Selection Info">ℹ️</button>
-            <div class="info-tooltip-card">
-              <span class="tooltip-tag">Classifier Architecture</span>
-              <div class="tooltip-title">Linear Head vs. Deep RBF Prototype Head</div>
-              <p class="tooltip-desc">
-                <strong>Linear Evidential Head:</strong> Standard direct projection achieving peak discriminative performance (0.8032 CheXpert AUROC).<br>
-                <strong>Deep Evidential RBF Prototype Head:</strong> Uses 56 clinical prototypes (absence/presence centroids) with RBF kernels to achieve superior Brier calibration (0.1398, +14.4% gain) and distance-based explainability.
-              </p>
+          <div class="card-title-group">
+            <h2>Evidential Classifier Head</h2>
+            <div class="info-tooltip-wrap">
+              <button type="button" class="info-icon-btn" aria-label="About classifier heads">?</button>
+              <div class="info-tooltip-card">
+                <span class="tooltip-tag">Architecture</span>
+                <div class="tooltip-title">Linear vs. RBF Prototype Head</div>
+                <p class="tooltip-desc"><strong>Linear Head:</strong> Peak CheXpert discrimination (0.8032 AUROC).<br><strong>RBF Prototype Head:</strong> 56 clinical prototypes with superior Brier calibration (0.1398) and centroid explainability.</p>
+              </div>
             </div>
           </div>
-          <span class="badge-sub" id="headBadge">AUROC 0.8032</span>
+          <span class="card-meta" id="headBadge">0.8032 AUROC</span>
         </div>
 
-        <div class="head-selector-options">
+        <div class="segmented-grid">
           <label class="head-option active" id="optionHeadLinear">
             <input type="radio" name="classifierHead" value="linear" checked>
-            <div class="head-opt-content">
-              <div class="head-opt-title">
-                <span class="head-opt-name">Linear Evidential Head (Default)</span>
-                <span class="head-opt-pill pill-auroc">0.8032 AUROC</span>
-              </div>
-              <p class="head-opt-desc">Direct linear projection &bull; Maximum discriminative multi-label accuracy on CheXpert Gold.</p>
-            </div>
+            <span class="mode-title">Linear Evidential</span>
+            <span class="mode-sub">0.8032 AUROC · Default</span>
           </label>
-
           <label class="head-option" id="optionHeadRbf">
             <input type="radio" name="classifierHead" value="rbf">
-            <div class="head-opt-content">
-              <div class="head-opt-title">
-                <span class="head-opt-name">Deep Evidential RBF Prototype Head</span>
-                <span class="head-opt-pill pill-calib">0.1398 Brier (+14.4% Calib)</span>
-              </div>
-              <p class="head-opt-desc">56 Clinical Prototypes ($M_0=4, M_1=4$) &bull; Non-linear RBF kernel &bull; Centroid distance explainability.</p>
-            </div>
+            <span class="mode-title">RBF Prototypes (56)</span>
+            <span class="mode-sub">0.1398 Brier · +14.4% Calib</span>
           </label>
         </div>
+
+        <button type="button" class="btn-analyze" id="btnAnalyze">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="6 4 20 12 6 20 6 4"/>
+          </svg>
+          <span>Run Foundation Inference</span>
+        </button>
       </div>
 
-      <!-- Action Button -->
-      <button class="btn-analyze" id="btnAnalyze">
-        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polygon points="5 3 19 12 5 21 5 3"/>
-        </svg>
-        <span>Run MMFM-Omni Foundation Inference</span>
-      </button>
-
-      <!-- Mobile Quick Jump to Results -->
+      <!-- Mobile Quick Jump -->
       <button type="button" class="btn-mobile-jump" onclick="switchMobileTab('results')">
-        <span>🩺 View AI Diagnostic Results &amp; Triage ➔</span>
+        <span>View Diagnosis &amp; Triage &rarr;</span>
       </button>
 
     </section>
 
-    <!-- RIGHT COLUMN: AI Inference Results & Interpretability Dashboard -->
-    <section class="panel panel-results">
+    <!-- RIGHT COLUMN: Inference Results & Interpretability -->
+    <section class="panel panel-results" aria-label="Diagnostic Results">
 
-      <!-- Autonomous Safety & Referral Alert Banner -->
-      <div class="card card-alert" id="cardAlert">
-        <div class="alert-content">
-          <div class="alert-icon" id="alertIcon">🛡️</div>
-          <div class="alert-details">
-            <div class="alert-badge-row">
+      <!-- 1. Primary Diagnosis & Safety Status -->
+      <div class="card card-diagnosis">
+        <!-- Safety Decision Strip -->
+        <div class="decision-strip" id="cardAlert">
+          <div class="decision-strip-top">
+            <div class="decision-left">
+              <span class="status-indicator" id="alertIcon" aria-hidden="true"></span>
               <span class="badge-decision badge-decision-confident" id="badgeDecision">AUTONOMOUS DIAGNOSTIC DECISION</span>
-              <span class="badge-coverage" id="badgeCoverage">Calibrated Coverage: 80%</span>
             </div>
-            <p class="alert-reason" id="alertReason">Sufficient evidential belief accumulated. Diagnostic risk is within calibrated safe operational limits.</p>
+            <span class="badge-coverage" id="badgeCoverage">Coverage: 80%</span>
+          </div>
+          <p class="alert-reason" id="alertReason">Sufficient evidential belief accumulated. Diagnostic risk is within calibrated safe operational limits.</p>
+        </div>
+
+        <!-- Primary Finding -->
+        <div class="diag-banner">
+          <div class="diag-header-info">
+            <span class="diag-label">Primary Finding</span>
+            <h2 class="diag-title" id="diagTitle">Awaiting Multimodal Input</h2>
+            <p class="diag-meta" id="diagMeta">Select a clinical case or upload a scan, then run inference.</p>
+          </div>
+          <div class="diag-confidence-box">
+            <div class="confidence-val" id="confidenceVal">--%</div>
+            <div class="confidence-sub">Confidence</div>
+          </div>
+        </div>
+
+        <!-- Evidential Subjective Logic Metrics -->
+        <div class="evidential-meter-row">
+          <div class="meter-col">
+            <div class="meter-label-row">
+              <span>Epistemic Vacuity (u = K / S)</span>
+              <span class="meter-numbers">
+                <strong id="vacuityVal">0.7402</strong> / &tau; <strong id="tauCutoffVal">0.8881</strong>
+              </span>
+            </div>
+            <div class="vacuity-meter-bar">
+              <div class="vacuity-fill" id="vacuityFill" style="width: 74%;"></div>
+              <div class="threshold-marker" id="thresholdMarker" style="left: 88.8%;" title="Calibrated Threshold tau = 0.888"></div>
+            </div>
+          </div>
+
+          <div class="stat-pair">
+            <div class="stat-item">
+              <span class="stat-title">Strength (S)</span>
+              <span class="stat-num" id="strengthVal">10.21</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-title">Entropy (H)</span>
+              <span class="stat-num" id="entropyVal">1.94</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Safety Threshold -->
+        <div class="advanced-threshold-accordion">
+          <button type="button" class="advanced-threshold-btn" id="btnToggleThreshold">
+            <div class="adv-thresh-left">
+              <span class="adv-thresh-title">Abstention Threshold (&tau;<sub>abstain</sub>)</span>
+              <span class="adv-thresh-pill" id="advThresholdSummary">0.8881 (80% Coverage)</span>
+            </div>
+            <span class="adv-thresh-arrow" id="advThresholdArrow">Adjust</span>
+          </button>
+          <div class="advanced-threshold-body" id="advancedThresholdBody" style="display: none;">
+            <div class="abstention-slider-row">
+              <div class="abstention-slider-label">
+                <span>Cutoff &tau;<sub>abstain</sub></span>
+                <span class="tau-display" id="tauDisplay">0.8881 (80% Target Coverage)</span>
+              </div>
+              <input type="range" id="tauSlider" min="0.7000" max="1.0000" step="0.005" value="0.8881" class="custom-slider">
+              <div class="preset-coverage-buttons">
+                <button type="button" class="btn-cov" data-tau="1.0100" data-cov="100%">100%</button>
+                <button type="button" class="btn-cov" data-tau="0.9058" data-cov="90%">90%</button>
+                <button type="button" class="btn-cov active" data-tau="0.8881" data-cov="80%">80%</button>
+                <button type="button" class="btn-cov" data-tau="0.8727" data-cov="70%">70%</button>
+                <button type="button" class="btn-cov" data-tau="0.8015" data-cov="50%">50%</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Clinical Triage & Autonomous Safety Dial Card -->
+      <!-- 2. Clinical Triage Dial & Modality Gating -->
       <div class="card card-triage" id="cardTriage">
         <div class="card-header">
-          <div class="header-icon">🧭</div>
-          <h2>Clinical Triage &amp; Evidential Safety Dial</h2>
-          <div class="info-tooltip-wrap tooltip-right">
-            <button type="button" class="info-icon-btn" title="Section Information">ℹ️</button>
-            <div class="info-tooltip-card">
-              <span class="tooltip-tag">AI Safety Gauge</span>
-              <div class="tooltip-title">Is the AI Confident or Unsure?</div>
-              <p class="tooltip-desc">This speed-style dial measures how uncertain the AI feels. If it's in the Green zone, the AI is confident. If it swings to Red, the AI admits it doesn't know and asks a human specialist to review the case.</p>
+          <div class="card-title-group">
+            <h2>Triage Safety &amp; Modality Gating</h2>
+            <div class="info-tooltip-wrap tooltip-right">
+              <button type="button" class="info-icon-btn" aria-label="About triage safety">?</button>
+              <div class="info-tooltip-card">
+                <span class="tooltip-tag">Calibration &amp; Attribution</span>
+                <div class="tooltip-title">Uncertainty Dial &amp; GMU Weights</div>
+                <p class="tooltip-desc">The dial plots epistemic uncertainty against safe operating zones. Below it, the GMU bar shows how much weight was placed on imaging, EHR vitals, and clinical notes.</p>
+              </div>
             </div>
           </div>
-          <span class="badge-sub" id="triageErrorTrapBadge">96.8% Error Trap AUROC</span>
+          <span class="card-meta" id="triageErrorTrapBadge">96.8% Error Trap AUROC</span>
         </div>
-        
-        <div class="triage-flex-layout">
-          <!-- Dial Gauge Section -->
+
+        <div class="triage-grid">
+          <!-- Semicircular Gauge -->
           <div class="triage-dial-section">
             <div class="dial-wrapper">
-              <svg class="triage-gauge-svg" viewBox="0 0 200 110">
-                <!-- Background Arc -->
-                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="16" stroke-linecap="round"/>
-                <!-- Green Zone (0.0 to 0.65) -->
-                <path d="M 20 100 A 80 80 0 0 1 136 29" fill="none" stroke="#10b981" stroke-width="16" stroke-opacity="0.9"/>
-                <!-- Amber Zone (0.65 to 0.85) -->
-                <path d="M 136 29 A 80 80 0 0 1 171 64" fill="none" stroke="#f59e0b" stroke-width="16" stroke-opacity="0.9"/>
-                <!-- Red Zone (0.85 to 1.0) -->
-                <path d="M 171 64 A 80 80 0 0 1 180 100" fill="none" stroke="#ef4444" stroke-width="16" stroke-opacity="0.9" stroke-linecap="round"/>
-                <!-- Needle -->
-                <line id="triageNeedle" x1="100" y1="100" x2="100" y2="28" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" style="transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: 100px 100px; transform: rotate(-31.5deg);"/>
-                <circle id="triageNeedlePivot" cx="100" cy="100" r="7" fill="#10b981"/>
+              <svg class="triage-gauge-svg" viewBox="0 0 200 112" aria-label="Uncertainty gauge">
+                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="12" stroke-linecap="round"/>
+                <path d="M 20 100 A 80 80 0 0 1 136 29" fill="none" stroke="#10b981" stroke-width="12" stroke-opacity="0.85" stroke-linecap="round"/>
+                <path d="M 136 29 A 80 80 0 0 1 171 64" fill="none" stroke="#f59e0b" stroke-width="12" stroke-opacity="0.85"/>
+                <path d="M 171 64 A 80 80 0 0 1 180 100" fill="none" stroke="#f43f5e" stroke-width="12" stroke-opacity="0.85" stroke-linecap="round"/>
+                <line id="triageNeedle" x1="100" y1="100" x2="100" y2="30" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" style="transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: 100px 100px; transform: rotate(-31.5deg);"/>
+                <circle id="triageNeedlePivot" cx="100" cy="100" r="5.5" fill="#10b981"/>
               </svg>
             </div>
-            <!-- Clean Readout Underneath Dial (Meter never blocks number) -->
             <div class="dial-clean-readout">
               <span class="dial-number" id="dialVacNum">0.325</span>
-              <span class="dial-label">Uncertainty Score (Vacuity)</span>
+              <span class="dial-label">Vacuity Score</span>
             </div>
           </div>
 
-          <!-- Decision Badge -->
-          <div class="triage-decision-pill pill-green" id="triageDecisionPill">
-            <span id="triageBadgeIcon">🛡️</span>
-            <span id="triageBadgeText">AUTONOMOUS AUTHORIZATION</span>
-          </div>
+          <!-- Triage Details -->
+          <div class="triage-details-col">
+            <div class="triage-decision-pill pill-green" id="triageDecisionPill">
+              <span class="pill-dot" id="triageBadgeIcon"></span>
+              <span id="triageBadgeText">AUTONOMOUS AUTHORIZATION</span>
+            </div>
 
-          <!-- 3 Separate Metric Cards in a Grid -->
-          <div class="triage-metric-row">
-            <div class="triage-metric">
-              <span class="tm-title">Certified Risk</span>
-              <span class="tm-val" id="triageRiskVal">&lt; 2.8%</span>
+            <div class="triage-metric-row">
+              <div class="triage-metric">
+                <span class="tm-title">Certified Risk</span>
+                <span class="tm-val" id="triageRiskVal">&lt; 2.8%</span>
+              </div>
+              <div class="triage-metric">
+                <span class="tm-title">Safety Zone</span>
+                <span class="tm-val text-green" id="triageZoneVal">Safe</span>
+              </div>
+              <div class="triage-metric">
+                <span class="tm-title">Error AUC</span>
+                <span class="tm-val" id="triageAucVal">96.8%</span>
+              </div>
             </div>
-            <div class="triage-metric">
-              <span class="tm-title">Safety Zone</span>
-              <span class="tm-val text-green" id="triageZoneVal">GREEN (Safe)</span>
-            </div>
-            <div class="triage-metric">
-              <span class="tm-title">Error AUC</span>
-              <span class="tm-val" id="triageAucVal">96.8%</span>
-            </div>
-          </div>
 
-          <!-- Recommendation Callout -->
-          <div class="triage-callout">
             <p class="triage-explanation" id="triageExplanation">
-              Epistemic vacuity is below the calibrated threshold (u &lt; 0.450). High evidential confidence verified; autonomous diagnostic clearance permitted.
+              Epistemic vacuity is below the calibrated threshold (u &lt; 0.450). High evidential confidence verified; autonomous clearance permitted.
             </p>
           </div>
         </div>
 
-        <!-- GMU Dynamic Modality Allocation Bar -->
-        <div class="gmu-allocation-card">
+        <!-- GMU Dynamic Modality Allocation -->
+        <div class="gmu-section">
           <div class="gmu-header">
-            <div style="display: flex; align-items: center; gap: 0.45rem;">
-              <span class="gmu-title">⚖️ Tri-Modal GMU Adaptive Gating</span>
-              <div class="info-tooltip-wrap tooltip-right">
-                <button type="button" class="info-icon-btn" title="Section Information">ℹ️</button>
-                <div class="info-tooltip-card">
-                  <span class="tooltip-tag">AI Attention Balance</span>
-                  <div class="tooltip-title">What Did the AI Look At Most?</div>
-                  <p class="tooltip-desc">Shows what percentage of the AI's decision came from the X-ray picture, the patient's vitals/blood tests, or the doctor's written notes. It balances all three depending on which test is most helpful.</p>
-                </div>
-              </div>
-            </div>
-            <span class="gmu-status-tag" id="gmuStatusTag">Multimodal Synergy Active</span>
+            <span class="gmu-title">Tri-Modal GMU Allocation</span>
+            <span class="gmu-status-tag" id="gmuStatusTag">Multimodal Synergy</span>
           </div>
 
-          <!-- Legend Row with Badges (No squished text inside bar!) -->
-          <div class="gmu-legend-row">
-            <div class="gmu-legend-pill legend-pill-vis">
-              <div class="legend-label-col">
-                <span class="legend-dot dot-vis"></span>
-                <span>CXR Imaging</span>
-              </div>
-              <span class="legend-val" id="gmuVisPctText">48.5%</span>
-            </div>
-            <div class="gmu-legend-pill legend-pill-ehr">
-              <div class="legend-label-col">
-                <span class="legend-dot dot-ehr"></span>
-                <span>EHR Vitals</span>
-              </div>
-              <span class="legend-val" id="gmuEhrPctText">15.5%</span>
-            </div>
-            <div class="gmu-legend-pill legend-pill-text">
-              <div class="legend-label-col">
-                <span class="legend-dot dot-text"></span>
-                <span>Clinical Notes</span>
-              </div>
-              <span class="legend-val" id="gmuTextPctText">36.0%</span>
-            </div>
-          </div>
-
-          <!-- The Clean Multi-Segment Track (No text inside, clean glowing bar) -->
           <div class="gmu-bar-track">
             <div class="gmu-bar-vis" id="gmuBarVis" style="width: 48.5%;"></div>
             <div class="gmu-bar-ehr" id="gmuBarEhr" style="width: 15.5%;"></div>
             <div class="gmu-bar-text" id="gmuBarText" style="width: 36.0%;"></div>
           </div>
 
+          <div class="gmu-legend-row">
+            <div class="gmu-legend-item">
+              <span class="legend-dot dot-vis"></span>
+              <span class="legend-name">CXR Imaging</span>
+              <span class="legend-val" id="gmuVisPctText">48.5%</span>
+            </div>
+            <div class="gmu-legend-item">
+              <span class="legend-dot dot-ehr"></span>
+              <span class="legend-name">EHR Vitals</span>
+              <span class="legend-val" id="gmuEhrPctText">15.5%</span>
+            </div>
+            <div class="gmu-legend-item">
+              <span class="legend-dot dot-text"></span>
+              <span class="legend-name">Clinical Notes</span>
+              <span class="legend-val" id="gmuTextPctText">36.0%</span>
+            </div>
+          </div>
+
           <p class="gmu-rationale" id="gmuRationale" style="display: none;"></p>
         </div>
       </div>
 
-      <!-- Primary Diagnostic Summary Card -->
-      <div class="card card-diagnosis">
-        <div class="card-header">
-          <div class="header-icon">📊</div>
-          <h2>Primary Cardiopulmonary Diagnosis</h2>
-          <div class="info-tooltip-wrap tooltip-right">
-            <button type="button" class="info-icon-btn" title="Section Information">ℹ️</button>
-            <div class="info-tooltip-card">
-              <span class="tooltip-tag">Final Diagnosis</span>
-              <div class="tooltip-title">Main Disease Detection</div>
-              <p class="tooltip-desc">Displays the AI's primary finding and overall confidence score. Below it, the confidence meter shows whether the patient is cleared automatically or flagged for human doctor review.</p>
-            </div>
-          </div>
-        </div>
-        <div class="diag-banner">
-          <div class="diag-header-info">
-            <span class="diag-label">Primary Cardiopulmonary Diagnosis</span>
-            <h2 class="diag-title" id="diagTitle">Awaiting Multimodal Input...</h2>
-            <p class="diag-meta" id="diagMeta">Select a clinical preset or upload data, then run inference.</p>
-          </div>
-          <div class="diag-confidence-ring">
-            <div class="confidence-val" id="confidenceVal">--%</div>
-            <div class="confidence-sub">Confidence</div>
-          </div>
-        </div>
-
-        <!-- Evidential Subjective Logic Gauge Row -->
-        <div class="evidential-meter-row">
-          <div class="meter-col">
-            <div class="meter-label">Epistemic Vacuity (u = K / S):</div>
-            <div class="vacuity-meter-bar">
-              <div class="vacuity-fill" id="vacuityFill" style="width: 74%;"></div>
-              <div class="threshold-marker" id="thresholdMarker" style="left: 88.8%;" title="Calibrated Threshold tau = 0.888"></div>
-            </div>
-            <div class="meter-sub">
-              <span>Vacuity: <strong id="vacuityVal">0.7402</strong></span>
-              <span>Cutoff &tau;<sub>abstain</sub>: <strong id="tauCutoffVal">0.8881</strong></span>
-            </div>
-          </div>
-          <div class="meter-col meter-col-stats">
-            <div class="stat-box">
-              <span class="stat-title">Dirichlet Strength (S)</span>
-              <span class="stat-num" id="strengthVal">10.21</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-title">Predictive Entropy (H)</span>
-              <span class="stat-num" id="entropyVal">1.94</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Advanced AI Confidence Threshold Settings (Collapsible) -->
-        <div class="advanced-threshold-accordion">
-          <button type="button" class="advanced-threshold-btn" id="btnToggleThreshold" title="Click to adjust AI safety cutoff and preset coverage targets">
-            <div class="adv-thresh-left">
-              <span class="adv-thresh-icon">⚙️</span>
-              <span class="adv-thresh-title">Advanced AI Safety Threshold (&tau;<sub>abstain</sub>)</span>
-              <span class="adv-thresh-pill" id="advThresholdSummary">0.8881 (80% Coverage)</span>
-            </div>
-            <span class="adv-thresh-arrow" id="advThresholdArrow">▼ Adjust Slider</span>
-          </button>
-          <div class="advanced-threshold-body" id="advancedThresholdBody" style="display: none;">
-            <div class="abstention-slider-row">
-              <div class="abstention-slider-label">
-                <span>Clinical Abstention Threshold (&tau;<sub>abstain</sub>):</span>
-                <span class="tau-display" id="tauDisplay">0.8881 (80% Target Coverage)</span>
-              </div>
-              <input type="range" id="tauSlider" min="0.7000" max="1.0000" step="0.005" value="0.8881" class="custom-slider">
-              <div class="preset-coverage-buttons">
-                <button type="button" class="btn-cov" data-tau="1.0100" data-cov="100%">100% Cov</button>
-                <button type="button" class="btn-cov" data-tau="0.9058" data-cov="90%">90% Cov</button>
-                <button type="button" class="btn-cov active" data-tau="0.8881" data-cov="80%">80% Cov</button>
-                <button type="button" class="btn-cov" data-tau="0.8727" data-cov="70%">70% Cov</button>
-                <button type="button" class="btn-cov" data-tau="0.8015" data-cov="50%">50% Cov</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 7-Class Disease Probability & Belief Mass Distribution -->
+      <!-- 3. 7-Class Differential Probabilities -->
       <div class="card card-probabilities">
         <div class="card-header">
-          <div class="header-icon">📈</div>
-          <h2>Differential Probabilities &amp; Belief Masses</h2>
-          <div class="info-tooltip-wrap tooltip-right">
-            <button type="button" class="info-icon-btn" title="Section Information">ℹ️</button>
-            <div class="info-tooltip-card">
-              <span class="tooltip-tag">Disease Risk Scores</span>
-              <div class="tooltip-title">7 Common Chest Conditions</div>
-              <p class="tooltip-desc">Shows the AI's estimated chance for 7 common heart and lung illnesses (like Pneumonia or Heart Failure). Each bar shows how much solid evidence was found versus unknown uncertainty.</p>
+          <div class="card-title-group">
+            <h2>Differential Probabilities</h2>
+            <div class="info-tooltip-wrap tooltip-right">
+              <button type="button" class="info-icon-btn" aria-label="About differential probabilities">?</button>
+              <div class="info-tooltip-card">
+                <span class="tooltip-tag">7 Thoracic Conditions</span>
+                <div class="tooltip-title">Probabilities &amp; Belief Masses</div>
+                <p class="tooltip-desc">Multi-label risk estimates across 7 cardiopulmonary findings alongside Subjective Logic belief mass (b) and per-class vacuity (u).</p>
+              </div>
             </div>
           </div>
-          <span class="badge-sub">&sum; b<sub>k</sub> + u = 1.0000</span>
+          <span class="card-meta">&sum; b<sub>k</sub> + u = 1.0</span>
         </div>
         <div class="prob-list" id="probList">
-          <!-- Rendered dynamically by app.js -->
+          <div class="prob-empty">Run inference to view 7-class differential probabilities and belief masses.</div>
         </div>
       </div>
 
-      <!-- Universal Promptable Mamba Decoder Console -->
+      <!-- 4. Promptable Causal Mamba Decoder -->
       <div class="card card-promptable">
         <div class="card-header">
-          <div class="header-icon">⚡</div>
-          <h2>Universal Promptable Causal Mamba Decoder</h2>
-          <div class="info-tooltip-wrap tooltip-right">
-            <button type="button" class="info-icon-btn" title="Section Information">ℹ️</button>
-            <div class="info-tooltip-card">
-              <span class="tooltip-tag">AI Written Summary</span>
-              <div class="tooltip-title">Generated Radiology Report</div>
-              <p class="tooltip-desc">The AI writes a plain-English medical summary describing what it spotted in the lungs and heart, just like a human doctor would write in a patient's medical chart.</p>
+          <div class="card-title-group">
+            <h2>Causal Mamba Report Decoder</h2>
+            <div class="info-tooltip-wrap tooltip-right">
+              <button type="button" class="info-icon-btn" aria-label="About Mamba decoder">?</button>
+              <div class="info-tooltip-card">
+                <span class="tooltip-tag">Autoregressive Summary</span>
+                <div class="tooltip-title">Promptable Clinical Decoder</div>
+                <p class="tooltip-desc">Generates structured clinical findings and impressions using a fixed 192 KB O(1) recurrent state.</p>
+              </div>
             </div>
           </div>
-          <span class="badge-sub">O(1) 192 KB Recurrent State</span>
+          <span class="card-meta">192 KB State</span>
         </div>
-        
+
         <div class="prompt-controls">
-          <label for="taskPromptSelect">Clinical Task Prompt Embedding:</label>
+          <label for="taskPromptSelect">Task Prompt</label>
           <select id="taskPromptSelect" class="custom-select">
-            <option value="[TASK: CXR_DIAG]">[TASK: CXR_DIAG] &mdash; 7-Class Differential Cardiopulmonary</option>
-            <option value="[TASK: CT_NODULE]">[TASK: CT_NODULE] &mdash; 3D CT Nodule Malignancy</option>
-            <option value="[TASK: REPORT_GEN]">[TASK: REPORT_GEN] &mdash; Full Autoregressive Radiology Findings</option>
+            <option value="[TASK: CXR_DIAG]">[TASK: CXR_DIAG] — 7-Class Cardiopulmonary</option>
+            <option value="[TASK: CT_NODULE]">[TASK: CT_NODULE] — 3D CT Nodule Malignancy</option>
+            <option value="[TASK: REPORT_GEN]">[TASK: REPORT_GEN] — Full Radiology Findings</option>
           </select>
         </div>
 
         <div class="report-box" id="reportBox">
           <div class="report-placeholder">
-            <p>Generated clinical findings and impression will stream here in real-time...</p>
+            <p>Generated clinical findings and impression will appear here after inference.</p>
           </div>
         </div>
       </div>
 
-      <!-- Mobile Quick Jump Back to Inputs -->
+      <!-- Mobile Quick Jump Back -->
       <button type="button" class="btn-mobile-jump btn-mobile-jump-back" onclick="switchMobileTab('inputs')">
-        <span>⬅ Edit Patient Inputs, Scans &amp; Vitals</span>
+        <span>&larr; Edit Patient Inputs</span>
       </button>
 
     </section>
 
   </main>
 
-  <!-- Server-Side State Injection for Zero-Latency Client Hydration -->
+  <!-- Server-Side State Injection -->
   <script id="initialServerData" type="application/json">
     {
       "features": {{ feature_metadata|tojson }}
     }
   </script>
 
-  <script src="/static/app.js?v=4.0"></script>
+  <script src="/static/app.js?v=5.0"></script>
 </body>
 </html>

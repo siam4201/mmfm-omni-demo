@@ -246,8 +246,8 @@ function setupEventListeners() {
         if (elements.optionHeadLinear) elements.optionHeadLinear.classList.toggle("active", !isRbf);
         if (elements.optionHeadRbf) elements.optionHeadRbf.classList.toggle("active", isRbf);
         if (elements.headBadge) {
-          elements.headBadge.textContent = isRbf ? "0.1398 Brier" : "AUROC 0.8032";
-          elements.headBadge.style.color = isRbf ? "#c084fc" : "#00f0ff";
+          elements.headBadge.textContent = isRbf ? "0.1398 Brier" : "0.8032 AUROC";
+          elements.headBadge.style.color = isRbf ? "var(--violet)" : "var(--accent)";
         }
       });
     });
@@ -376,10 +376,10 @@ function setupEventListeners() {
       const isHidden = (elements.advancedTelemetryBody.style.display === "none");
       elements.advancedTelemetryBody.style.display = isHidden ? "block" : "none";
       if (elements.btnAdvExpandText) {
-        elements.btnAdvExpandText.textContent = isHidden ? "▲ Hide Sliders" : "▼ Show Sliders";
+        elements.btnAdvExpandText.textContent = isHidden ? "Collapse" : "Expand";
       }
       if (elements.badgeAdvTelemetry) {
-        elements.badgeAdvTelemetry.textContent = isHidden ? "Sliders Active" : "Sliders Collapsed";
+        elements.badgeAdvTelemetry.textContent = isHidden ? "Expanded" : "Collapsed";
         elements.badgeAdvTelemetry.classList.toggle("active", isHidden);
       }
     });
@@ -391,7 +391,7 @@ function setupEventListeners() {
       const isHidden = (elements.advancedThresholdBody.style.display === "none");
       elements.advancedThresholdBody.style.display = isHidden ? "block" : "none";
       if (elements.advThresholdArrow) {
-        elements.advThresholdArrow.textContent = isHidden ? "▲ Close" : "▼ Adjust Slider";
+        elements.advThresholdArrow.textContent = isHidden ? "Close" : "Adjust";
       }
     });
   }
@@ -702,23 +702,11 @@ function applyRandomSymptomCase() {
 function renderSymptomCaseBanner(testCase, caseNum, totalCases, isCxrActive, isEhrActive, isModeB) {
   if (!elements.symptomCaseBanner) return;
 
-  const iconMap = {
-    "Pneumonia": "🦠",
-    "Cardiomegaly": "❤️",
-    "Pleural_Effusion": "💧",
-    "Pulmonary_Edema": "💨",
-    "COPD_Emphysema": "🫁",
-    "Atelectasis": "📉",
-    "Normal": "🩺"
-  };
-
-  const icon = iconMap[testCase.symptom] || "🔬";
-  if (elements.scBannerIcon) elements.scBannerIcon.textContent = icon;
   if (elements.scBannerTitle) {
     elements.scBannerTitle.textContent = `${testCase.symptom_label || testCase.title} — Case ${caseNum} of ${totalCases} (UID ${testCase.uid})`;
   }
   if (elements.scBannerSub) {
-    elements.scBannerSub.textContent = testCase.subtitle || "Heterogeneous patient profile from held-out cohort";
+    elements.scBannerSub.textContent = testCase.subtitle || "Patient profile from held-out cohort";
   }
 
   updateBannerPills();
@@ -733,15 +721,15 @@ function updateBannerPills() {
 
   if (elements.scPillCxr) {
     elements.scPillCxr.className = isCxr ? "mod-pill mod-active" : "mod-pill mod-skipped";
-    elements.scPillCxr.textContent = isCxr ? "✓ CXR Loaded" : "✕ CXR Skipped";
+    elements.scPillCxr.textContent = isCxr ? "CXR On" : "CXR Off";
   }
   if (elements.scPillEhr) {
     elements.scPillEhr.className = isEhr ? "mod-pill mod-active" : "mod-pill mod-skipped";
-    elements.scPillEhr.textContent = isEhr ? "✓ EHR Loaded" : "✕ EHR Skipped";
+    elements.scPillEhr.textContent = isEhr ? "EHR On" : "EHR Off";
   }
   if (elements.scPillText) {
     elements.scPillText.className = isModeB ? "mod-pill mod-active" : "mod-pill mod-bypassed";
-    elements.scPillText.textContent = isModeB ? "✓ Notes Loaded (Mode B)" : "⚡ Text Bypassed (Mode A)";
+    elements.scPillText.textContent = isModeB ? "Notes Active" : "Notes Bypassed";
   }
 }
 
@@ -763,31 +751,15 @@ function setExperimentMode(mode) {
   if (elements.btnModeA && elements.btnModeB) {
     elements.btnModeA.classList.toggle("active", !isB);
     elements.btnModeB.classList.toggle("active", isB);
-
-    if (isB) {
-      elements.btnModeB.style.border = "1px solid rgba(168, 85, 247, 0.7)";
-      elements.btnModeB.style.background = "rgba(168, 85, 247, 0.2)";
-      elements.btnModeB.style.color = "#e9d5ff";
-      elements.btnModeA.style.border = "1px solid rgba(255, 255, 255, 0.12)";
-      elements.btnModeA.style.background = "rgba(17, 24, 39, 0.6)";
-      elements.btnModeA.style.color = "#94a3b8";
-    } else {
-      elements.btnModeA.style.border = "1px solid rgba(99, 102, 241, 0.7)";
-      elements.btnModeA.style.background = "rgba(99, 102, 241, 0.2)";
-      elements.btnModeA.style.color = "#c7d2fe";
-      elements.btnModeB.style.border = "1px solid rgba(255, 255, 255, 0.12)";
-      elements.btnModeB.style.background = "rgba(17, 24, 39, 0.6)";
-      elements.btnModeB.style.color = "#94a3b8";
-    }
   }
 
   if (elements.paradigmBadge) {
-    elements.paradigmBadge.textContent = isB ? "Exp B (Tri-Modal)" : "Exp A (Triage)";
-    elements.paradigmBadge.style.color = isB ? "#c084fc" : "#818cf8";
+    elements.paradigmBadge.textContent = isB ? "Mode B · Tri-Modal" : "Mode A · Triage";
+    elements.paradigmBadge.style.color = isB ? "var(--violet)" : "var(--accent)";
   }
 
   if (elements.reportStatusPill) {
-    elements.reportStatusPill.textContent = isB ? "🟢 Active in Mode B" : "Bypassed in Mode A";
+    elements.reportStatusPill.textContent = isB ? "Active in Mode B" : "Bypassed in Mode A";
     elements.reportStatusPill.className = isB ? "report-status-pill active-pill" : "report-status-pill bypassed-pill";
   }
 
@@ -912,7 +884,6 @@ function renderResults(data) {
   elements.cardAlert.classList.toggle("alert-referral", evi.is_abstained);
   elements.badgeDecision.classList.toggle("badge-decision-referral", evi.is_abstained);
   elements.badgeDecision.classList.toggle("badge-decision-confident", !evi.is_abstained);
-  elements.alertIcon.textContent = evi.is_abstained ? "🚨" : "🛡️";
   elements.alertReason.textContent = evi.abstention_reason;
   elements.badgeCoverage.textContent = `Cutoff \u03c4: ${evi.tau_threshold.toFixed(4)}`;
 
@@ -930,27 +901,26 @@ function renderResults(data) {
     }
 
     if (elements.triageNeedlePivot) {
-      const pivotColor = tr.vacuity_zone === "SAFE" ? "#10b981" : (tr.vacuity_zone === "EQUIVOCAL" ? "#f59e0b" : "#ef4444");
+      const pivotColor = tr.vacuity_zone === "SAFE" ? "#10b981" : (tr.vacuity_zone === "EQUIVOCAL" ? "#f59e0b" : "#f43f5e");
       elements.triageNeedlePivot.setAttribute("fill", pivotColor);
     }
 
     if (elements.triageBadgeText) elements.triageBadgeText.textContent = tr.badge_text.replace(/^[^\w]+/, '');
-    if (elements.triageBadgeIcon) elements.triageBadgeIcon.textContent = tr.overall_status === "MANDATORY_REVIEW" ? "🚨" : (tr.vacuity_zone === "EQUIVOCAL" ? "⚠️" : "🛡️");
     if (elements.triageRiskVal) elements.triageRiskVal.textContent = `< ${tr.error_risk_pct}%`;
     if (elements.triageAucVal) elements.triageAucVal.textContent = `${tr.historical_error_auc}%`;
     if (elements.triageExplanation) elements.triageExplanation.textContent = tr.recommendation;
 
     if (elements.triageZoneVal && elements.triageDecisionPill) {
       if (tr.vacuity_zone === "SAFE") {
-        elements.triageZoneVal.textContent = "GREEN (Safe)";
+        elements.triageZoneVal.textContent = "Safe";
         elements.triageZoneVal.className = "tm-val text-green";
         elements.triageDecisionPill.className = "triage-decision-pill pill-green";
       } else if (tr.vacuity_zone === "EQUIVOCAL") {
-        elements.triageZoneVal.textContent = "AMBER (Borderline)";
+        elements.triageZoneVal.textContent = "Borderline";
         elements.triageZoneVal.className = "tm-val text-amber";
         elements.triageDecisionPill.className = "triage-decision-pill pill-amber";
       } else {
-        elements.triageZoneVal.textContent = "RED (Mandatory Review)";
+        elements.triageZoneVal.textContent = "Mandatory Review";
         elements.triageZoneVal.className = "tm-val text-red";
         elements.triageDecisionPill.className = "triage-decision-pill pill-red";
       }
@@ -1012,9 +982,9 @@ function renderResults(data) {
   // 7. Autoregressive Mamba Report
   elements.reportBox.innerHTML = `
     <div class="report-content">
-      <pre style="white-space: pre-wrap; font-family: var(--font-sans); font-size: 0.85rem; line-height: 1.6; color: var(--text-primary);">${escapeHtml(promptable.generated_report)}</pre>
-      <div style="margin-top: 0.75rem; font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono);">
-        &bull; Architecture: Causal S6 Mamba Decoder (${promptable.memory_footprint})
+      <pre class="report-pre">${escapeHtml(promptable.generated_report)}</pre>
+      <div class="report-footer">
+        Causal S6 Mamba Decoder &middot; ${promptable.memory_footprint}
       </div>
     </div>
   `;
@@ -1036,13 +1006,13 @@ function renderProbabilities(probs, beliefs, topClass, findingsMap) {
     let thText = "";
     if (findingsMap && findingsMap[clsName]) {
       const f = findingsMap[clsName];
-      thText = ` | &tau;*: ${f.threshold_pct}% | u: ${f.vacuity}`;
+      thText = `&tau;* ${f.threshold_pct}% · u ${f.vacuity}`;
       if (f.triage_badge === "MANDATORY REVIEW") {
-        tagHtml = `<span class="badge-tag tag-review">⚠️ DEFERRED</span>`;
+        tagHtml = `<span class="badge-tag tag-review">DEFERRED</span>`;
       } else if (f.triage_badge === "CONFIRMED POSITIVE") {
-        tagHtml = `<span class="badge-tag tag-positive">🚨 DETECTED</span>`;
+        tagHtml = `<span class="badge-tag tag-positive">DETECTED</span>`;
       } else {
-        tagHtml = `<span class="badge-tag tag-clear">✅ CLEAR</span>`;
+        tagHtml = `<span class="badge-tag tag-clear">CLEAR</span>`;
       }
     }
 
@@ -1050,10 +1020,10 @@ function renderProbabilities(probs, beliefs, topClass, findingsMap) {
     if (findingsMap && findingsMap.__prototype_telemetry && findingsMap.__prototype_telemetry[clsName]) {
       const pt = findingsMap.__prototype_telemetry[clsName];
       const alignClass = pt.prototype_alignment === "PRESENCE_PROTOTYPE" ? "text-amber" : "text-green";
-      const alignText = pt.prototype_alignment === "PRESENCE_PROTOTYPE" ? "Aligned to Condition Prototype (M₁)" : "Aligned to Normal/Absence Prototype (M₀)";
+      const alignText = pt.prototype_alignment === "PRESENCE_PROTOTYPE" ? "Presence Prototype (M₁)" : "Absence Prototype (M₀)";
       protoHtml = `
-        <div style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.25rem; font-family: var(--font-mono); display: flex; justify-content: space-between;">
-          <span>Centroid Dist: d(M₁)=${pt.min_dist_presence} | d(M₀)=${pt.min_dist_absence}</span>
+        <div class="proto-row">
+          <span>d(M₁)=${pt.min_dist_presence} · d(M₀)=${pt.min_dist_absence}</span>
           <span class="${alignClass}">${alignText}</span>
         </div>
       `;
@@ -1061,20 +1031,18 @@ function renderProbabilities(probs, beliefs, topClass, findingsMap) {
 
     item.innerHTML = `
       <div class="prob-header">
-        <div style="display: flex; gap: 0.5rem; align-items: center;">
-          <span class="prob-name">${clsName.replace("_", " ")}</span>
+        <div class="prob-name-group">
+          <span class="prob-name">${clsName.replace(/_/g, " ")}</span>
           ${tagHtml}
         </div>
-        <div style="display: flex; gap: 0.6rem; align-items: center;">
-          <span style="font-size: 0.68rem; color: #94a3b8; font-family: var(--font-mono);">${thText}</span>
-          <span style="font-size: 0.68rem; color: #c084fc; font-family: var(--font-mono);" title="Subjective Logic Belief Mass">b: ${beliefVal.toFixed(3)}</span>
+        <div class="prob-stats-group">
+          <span class="prob-meta-mono">${thText}</span>
+          <span class="prob-belief-mono" title="Subjective Logic Belief Mass">b ${beliefVal.toFixed(3)}</span>
           <span class="prob-val">${probVal.toFixed(1)}%</span>
         </div>
       </div>
-      <div class="prob-dual-bars">
-        <div class="prob-bar-container">
-          <div class="prob-bar-fill ${isTop ? "fill-top" : ""}" style="width: ${Math.max(2, probVal)}%;"></div>
-        </div>
+      <div class="prob-bar-container">
+        <div class="prob-bar-fill ${isTop ? "fill-top" : ""}" style="width: ${Math.max(2, probVal)}%;"></div>
       </div>
       ${protoHtml}
     `;
